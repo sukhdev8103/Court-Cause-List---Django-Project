@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body{ font-family: DejaVu Sans, Arial, sans-serif; }
+    .entry{ margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h2>Cause List</h2>
+  {% for e in entries %}
+    <div class="entry">
+      <strong>{{ e.case_number }}</strong> — {{ e.petitioner }} vs {{ e.respondent }}<br>
+      <small>{{ e.court }} — {{ e.date }}</small>
+    </div>
+  {% endfor %}
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            margin: 30px;
+        }
+        h2, h3 {
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+        th, td {
+            border: 1px solid #999;
+            padding: 8px;
+        }
+        th {
+            background-color: #bde0ff;
+            text-align: left;
+        }
+        .highlight {
+            color: red;
+            font-weight: bold;
+        }
+        .section-title {
+            background-color: #ffebee;
+            text-align: center;
+            font-weight: bold;
+            color: #b71c1c;
+            padding: 8px;
+            border: 1px solid #f44336;
+        }
+        .info-box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h2>{{ case.case_type_category }} Court {{ case.court_name }}</h2>
+    <h3>Case Details</h3>
+
+    <table>
+        <tr>
+            <th>Case Type</th>
+            <td>{{ case.case_type }}</td>
+            <th>Filing Number</th>
+            <td>{{ case.filing_number }}</td>
+        </tr>
+        <tr>
+            <th>Filing Date</th>
+            <td>{{ case.filing_date }}</td>
+            <th>Registration Number</th>
+            <td>{{ case.registration_number }}</td>
+        </tr>
+        <tr>
+            <th>Registration Date</th>
+            <td>{{ case.registration_date }}</td>
+            <th>CNR Number</th>
+            <td class="highlight">{{ case.cnr_number }}</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Case Status</div>
+
+    <table>
+        <tr>
+            <th>First Hearing Date</th>
+            <td>{{ case.first_hearing_date }}</td>
+        </tr>
+        <tr>
+            <th>Next Hearing Date</th>
+            <td>{{ case.next_hearing_date }}</td>
+        </tr>
+        <tr>
+            <th>Case Stage</th>
+            <td>{{ case.case_stage }}</td>
+        </tr>
+        <tr>
+            <th>Court Number and Judge</th>
+            <td>{{ case.court_number_and_judge }}</td>
+        </tr>
+    </table>
+
+    <div class="section-title">Petitioner and Advocate</div>
+    <div class="info-box">
+        {{ case.petitioner_and_advocate }}
+    </div>
+</body>
+</html>

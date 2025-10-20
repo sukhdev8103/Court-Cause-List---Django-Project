@@ -1,0 +1,26 @@
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% else %}
+  <div class="container mt-3">
+    <h4>Results</h4>
+    {% for entry in page_obj %}
+      <div class="card mb-2"><div class="card-body">
+        <strong>{{ entry.case_number }}</strong> — {{ entry.petitioner }} vs {{ entry.respondent }}
+        <div class="text-muted">{{ entry.court }} | {{ entry.date }}</div>
+      </div></div>
+    {% empty %}
+      <p>No results found.</p>
+    {% endfor %}
+
+    <nav>
+      <ul class="pagination">
+        {% if page_obj.has_previous %}
+          <li class="page-item"><a class="page-link" href="?{% for k,v in query_params.items %}{% if k != 'page' %}{{k}}={{v}}{% if not forloop.last %}&{% endif %}{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}">Prev</a></li>
+        {% endif %}
+        {% if page_obj.has_next %}
+          <li class="page-item"><a class="page-link" href="?{% for k,v in query_params.items %}{% if k != 'page' %}{{k}}={{v}}{% if not forloop.last %}&{% endif %}{% endif %}{% endfor %}page={{ page_obj.next_page_number }}">Next</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+  </div>
+{% endif %}

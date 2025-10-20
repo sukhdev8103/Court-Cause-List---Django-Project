@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Court Cause List</title>
+</head>
+<body>
+    <h1>Court Cause List</h1>
+
+    <form method="get" action="">
+        <label>State:</label>
+        <select name="state">
+            <option value="">All States</option>
+            {% for code, name in cases.model.STATE_CHOICES %}
+                <option value="{{ code }}" {% if selected_state == code %}selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" name="case_type" value="Civil">Civil Cases</button>
+        <button type="submit" name="case_type" value="Criminal">Criminal Cases</button>
+        <a href="{% url 'download_pdf' %}?case_type={{ selected_type }}&state={{ selected_state }}">Download PDF</a>
+    </form>
+
+    <hr>
+
+    <table border="1" cellpadding="8">
+        <thead>
+            <tr>
+                <th>Case No</th>
+                <th>Title</th>
+                <th>Type</th>
+                <th>State</th>
+                <th>Court</th>
+                <th>Filing Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for case in cases %}
+            <tr>
+                <td>{{ case.case_number }}</td>
+                <td>{{ case.case_title }}</td>
+                <td>{{ case.case_type }}</td>
+                <td>{{ case.get_state_display }}</td>
+                <td>{{ case.court_name }}</td>
+                <td>{{ case.filing_date }}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">No cases found</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
